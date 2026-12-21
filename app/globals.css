@@ -1492,6 +1492,34 @@ button {
   background: var(--violet);
 }
 
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-top: clamp(48px, 6vw, 84px);
+  padding: 22px var(--gutter);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer a {
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--violet-hi);
+}
+
 /* Scroll-linked entrance. Browsers without view timelines show content as-is. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
