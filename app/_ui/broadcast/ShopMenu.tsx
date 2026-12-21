@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaArrowUpRightFromSquare, FaBagShopping, FaChevronDown, FaDog, FaDumbbell } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaAmazon, FaBagShopping, FaChevronDown, FaDumbbell } from "react-icons/fa6";
 import { ETSY_URL } from "@/app/_data_exports/posters";
-import { STORE_URL } from "@/app/_data_exports/socials";
 
 const shops = [
   ...(ETSY_URL
     ? [{ name: "Iron Era", note: "Retro gym posters", href: ETSY_URL, icon: FaDumbbell }]
     : []),
-  { name: "Thawtail", note: "Winter gear for dogs", href: STORE_URL, icon: FaDog },
+  { name: "My Gear", note: "What I train with, on Amazon", href: "#gear", icon: FaAmazon },
 ];
 
 export default function ShopMenu() {
@@ -46,13 +45,17 @@ export default function ShopMenu() {
       <ul id="shop-menu-list" className="shop-menu-list" hidden={!open}>
         {shops.map(({ name, note, href, icon: Icon }) => (
           <li key={name}>
-            <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <a
+              href={href}
+              {...(href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              onClick={() => setOpen(false)}
+            >
               <Icon aria-hidden className="shop-menu-icon" />
               <span>
                 <strong>{name}</strong>
                 <small>{note}</small>
               </span>
-              <FaArrowUpRightFromSquare aria-hidden className="shop-menu-out" />
+              {!href.startsWith("#") && <FaArrowUpRightFromSquare aria-hidden className="shop-menu-out" />}
             </a>
           </li>
         ))}

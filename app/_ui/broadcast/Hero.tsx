@@ -18,11 +18,10 @@ type Props = {
 
 const anchors = [
   { label: "Posters", href: "#posters" },
-  { label: "Shop", href: "#shop" },
+  { label: "Gear", href: "#gear" },
   { label: "Shorts", href: "#shorts" },
   { label: "Logs", href: "#logs" },
   { label: "Plan", href: "#plan" },
-  { label: "Referrals", href: "#referrals" },
   { label: "Art", href: "#art" },
 ];
 
