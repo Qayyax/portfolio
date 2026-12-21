@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/art", destination: "/#art", permanent: false },
       { source: "/training", destination: "/#plan", permanent: false },
       { source: "/my_space", destination: "/", permanent: false },
-      { source: "/store", destination: "/#gear", permanent: false },
+      { source: "/store", destination: "/gear", permanent: false },
     ];
   },
 };

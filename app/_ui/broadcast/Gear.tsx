@@ -1,29 +1,13 @@
-"use client";
+import Link from "next/link";
+import { FaAmazon, FaArrowRight } from "react-icons/fa6";
+import { AMAZON_DISCLOSURE, gear } from "@/app/_data_exports/gear";
+import GearCard from "./GearCard";
 
-import Image from "next/image";
-import { useState } from "react";
-import type { IconType } from "react-icons";
-import { FaAmazon, FaArrowUpRightFromSquare, FaDumbbell, FaFlask, FaShirt } from "react-icons/fa6";
-import {
-  AMAZON_DISCLOSURE,
-  amazonLink,
-  gear,
-  gearCategories,
-  type GearCategory,
-} from "@/app/_data_exports/gear";
+const PREVIEW_COUNT = 8;
 
-type Filter = "All" | GearCategory;
-
-const icons: Record<GearCategory, IconType> = {
-  Supplements: FaFlask,
-  "Gym gear": FaDumbbell,
-  "Gym wear": FaShirt,
-};
-
+// Home page teaser: a shelf of gear I own, with the full catalogue on /gear.
 export default function Gear() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const filters: Filter[] = ["All", ...gearCategories];
-  const items = filter === "All" ? gear : gear.filter((item) => item.category === filter);
+  const preview = gear.filter((item) => item.owned).slice(0, PREVIEW_COUNT);
 
   return (
     <section id="gear" className="section">
@@ -37,50 +21,18 @@ export default function Gear() {
           <p className="storefront-pitch">
             The supplements, equipment and gym wear behind every log. Tap anything to see it on Amazon.
           </p>
-          <div className="gear-filters" role="group" aria-label="Filter gear">
-            {filters.map((name) => (
-              <button
-                key={name}
-                type="button"
-                className="gear-filter"
-                aria-pressed={filter === name}
-                onClick={() => setFilter(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+          <Link href="/gear" className="button">
+            See all my gear <FaArrowRight aria-hidden />
+          </Link>
           <p className="gear-disclosure">{AMAZON_DISCLOSURE}</p>
         </div>
 
         <ul className="storefront-shelf">
-          {items.map((item) => {
-            const Icon = icons[item.category];
-            return (
-              <li key={item.asin}>
-                <a
-                  href={amazonLink(item.asin)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="product"
-                >
-                  <span className="product-photo gear-photo">
-                    {item.image ? (
-                      <Image src={item.image} alt="" fill sizes="(max-width: 640px) 60vw, 240px" />
-                    ) : (
-                      <Icon aria-hidden className="gear-icon" />
-                    )}
-                    <span className="product-tag">{item.owned ? "I use this" : "Top pick"}</span>
-                  </span>
-                  <span className="product-title">{item.name}</span>
-                  <span className="gear-note">{item.note}</span>
-                  <span className="gear-cta">
-                    View on Amazon <FaArrowUpRightFromSquare aria-hidden />
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+          {preview.map((item) => (
+            <li key={item.asin}>
+              <GearCard item={item} />
+            </li>
+          ))}
         </ul>
       </div>
     </section>

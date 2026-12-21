@@ -974,13 +974,30 @@ button {
 
 /* Gear */
 
-.storefront-gear .product-photo.gear-photo {
+.storefront-gear .product-photo.gear-photo,
+.gear-grid .product-photo.gear-photo {
   display: grid;
   place-items: center;
+  background: #fff;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+}
+
+.gear-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.product:hover .gear-img {
+  transform: scale(1.06);
+}
+
+.storefront-gear .product-photo.gear-photo.gear-photo-fallback,
+.gear-grid .product-photo.gear-photo.gear-photo-fallback {
   background:
     radial-gradient(circle at 30% 20%, rgba(192, 132, 252, 0.35), transparent 60%),
     linear-gradient(160deg, #2a1650, #120d20);
-  border: 1px solid rgba(192, 132, 252, 0.25);
 }
 
 .gear-icon {
@@ -1042,6 +1059,80 @@ button {
   color: var(--muted);
   font-size: 12px;
   opacity: 0.8;
+}
+
+.gear-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gear-page {
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+.gear-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.gear-hero h1 {
+  background: linear-gradient(180deg, #fff 12%, #e9d5ff 46%, #a855f7 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--neon);
+  font-size: clamp(52px, 10vw, 150px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+}
+
+.gear-hero .storefront-pitch {
+  max-width: 56ch;
+}
+
+.gear-filters-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 12px var(--gutter);
+  background: rgba(8, 6, 15, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.gear-count {
+  margin-left: 8px;
+  opacity: 0.7;
+}
+
+.gear-group {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.gear-group-title {
+  margin-bottom: 18px;
+  font-family: var(--mono);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet-hi);
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+@media (max-width: 640px) {
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Shorts */

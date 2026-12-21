@@ -12,7 +12,7 @@ export type GearItem = {
   asin: string;
   // true for gear I've bought and use; false for picks I recommend but haven't owned.
   owned: boolean;
-  // Optional photo in /public/gear (e.g. "/gear/creatine.jpg"). Use my own photos, not Amazon's.
+  // Optional own photo in /public/gear (e.g. "/gear/creatine.jpg"). Without one, Amazon's image link is used.
   image?: string;
 };
 
@@ -44,3 +44,7 @@ export const gear: GearItem[] = [
 ];
 
 export const amazonLink = (asin: string) => `https://www.amazon.ca/dp/${asin}?tag=${AMAZON_TAG}`;
+
+// Amazon Associates image link: Amazon serves the product photo itself, which its rules require.
+export const amazonImage = (asin: string) =>
+  `https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=${asin}&Format=_SL250_&ID=AsinImage&MarketPlace=CA&ServiceVersion=20070822&WS=1&tag=${AMAZON_TAG}&language=en_CA`;

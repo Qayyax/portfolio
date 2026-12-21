@@ -8,8 +8,10 @@ const shops = [
   ...(ETSY_URL
     ? [{ name: "Iron Era", note: "Retro gym posters", href: ETSY_URL, icon: FaDumbbell }]
     : []),
-  { name: "My Gear", note: "What I train with, on Amazon", href: "#gear", icon: FaAmazon },
+  { name: "My Gear", note: "What I train with, on Amazon", href: "/gear", icon: FaAmazon },
 ];
+
+const isInternal = (href: string) => href.startsWith("/") || href.startsWith("#");
 
 export default function ShopMenu() {
   const [open, setOpen] = useState(false);
@@ -47,7 +49,7 @@ export default function ShopMenu() {
           <li key={name}>
             <a
               href={href}
-              {...(href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              {...(isInternal(href) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
               onClick={() => setOpen(false)}
             >
               <Icon aria-hidden className="shop-menu-icon" />
@@ -55,7 +57,7 @@ export default function ShopMenu() {
                 <strong>{name}</strong>
                 <small>{note}</small>
               </span>
-              {!href.startsWith("#") && <FaArrowUpRightFromSquare aria-hidden className="shop-menu-out" />}
+              {!isInternal(href) && <FaArrowUpRightFromSquare aria-hidden className="shop-menu-out" />}
             </a>
           </li>
         ))}
