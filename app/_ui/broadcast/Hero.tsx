@@ -17,12 +17,11 @@ type Props = {
 };
 
 const anchors = [
-  { label: "Posters", href: "#posters" },
   { label: "Gear", href: "#gear" },
   { label: "Shorts", href: "#shorts" },
   { label: "Logs", href: "#logs" },
   { label: "Plan", href: "#plan" },
-  { label: "Art", href: "#art" },
+  { label: "Posters", href: "#posters" },
 ];
 
 export default function Hero({ latest, shorts, tickerVideos }: Props) {

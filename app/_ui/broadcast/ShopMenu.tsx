@@ -5,10 +5,10 @@ import { FaArrowUpRightFromSquare, FaAmazon, FaBagShopping, FaChevronDown, FaDum
 import { ETSY_URL } from "@/app/_data_exports/posters";
 
 const shops = [
+  { name: "My Gear", note: "What I train with, on Amazon", href: "/gear", icon: FaAmazon },
   ...(ETSY_URL
     ? [{ name: "Iron Era", note: "Retro gym posters", href: ETSY_URL, icon: FaDumbbell }]
     : []),
-  { name: "My Gear", note: "What I train with, on Amazon", href: "/gear", icon: FaAmazon },
 ];
 
 const isInternal = (href: string) => href.startsWith("/") || href.startsWith("#");

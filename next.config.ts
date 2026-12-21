@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/art", destination: "/#art", permanent: false },
+      { source: "/art", destination: "/", permanent: false },
       { source: "/training", destination: "/#plan", permanent: false },
       { source: "/my_space", destination: "/", permanent: false },
       { source: "/store", destination: "/gear", permanent: false },
