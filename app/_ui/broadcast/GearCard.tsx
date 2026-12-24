@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { IconType } from "react-icons";
 import { FaArrowUpRightFromSquare, FaDumbbell, FaFlask, FaShirt } from "react-icons/fa6";
-import { amazonImage, amazonLink, type GearCategory, type GearItem } from "@/app/_data_exports/gear";
+import { amazonLink, gearPhoto, type GearCategory, type GearItem } from "@/app/_data_exports/gear";
 
 const icons: Record<GearCategory, IconType> = {
   Supplements: FaFlask,
@@ -11,12 +11,10 @@ const icons: Record<GearCategory, IconType> = {
   "Gym wear": FaShirt,
 };
 
-// Amazon serves its own product photo through the Associates image link. If it fails, or Amazon
-// answers with a blank 1x1 pixel, the card falls back to a category icon.
+// Shows a photo of this type of gear. If it fails to load, the card falls back to a category icon.
 export default function GearCard({ item }: { item: GearItem }) {
   const [failed, setFailed] = useState(false);
   const Icon = icons[item.category];
-  const src = item.image ?? amazonImage(item.asin);
 
   return (
     <a href={amazonLink(item.asin)} target="_blank" rel="noopener noreferrer sponsored" className="product">
@@ -24,14 +22,13 @@ export default function GearCard({ item }: { item: GearItem }) {
         {failed ? (
           <Icon aria-hidden className="gear-icon" />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- Amazon's image must be shown from Amazon, not re-hosted.
+          // eslint-disable-next-line @next/next/no-img-element -- already sized by the Unsplash CDN.
           <img
-            src={src}
-            alt={item.name}
+            src={gearPhoto(item)}
+            alt={item.alt}
             loading="lazy"
             className="gear-img"
             onError={() => setFailed(true)}
-            onLoad={(event) => event.currentTarget.naturalWidth < 10 && setFailed(true)}
           />
         )}
         <span className="product-tag">{item.owned ? "I use this" : "Top pick"}</span>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaAmazon, FaArrowRight } from "react-icons/fa6";
-import { AMAZON_DISCLOSURE, gear } from "@/app/_data_exports/gear";
+import { AMAZON_DISCLOSURE, GEAR_PHOTO_NOTE, gear } from "@/app/_data_exports/gear";
 import GearCard from "./GearCard";
 
 const PREVIEW_COUNT = 8;
@@ -24,7 +24,7 @@ export default function Gear() {
           <Link href="/gear" className="button">
             See all my gear <FaArrowRight aria-hidden />
           </Link>
-          <p className="gear-disclosure">{AMAZON_DISCLOSURE}</p>
+          <p className="gear-disclosure">{AMAZON_DISCLOSURE} {GEAR_PHOTO_NOTE}</p>
         </div>
 
         <ul className="storefront-shelf">
