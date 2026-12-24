@@ -21,7 +21,7 @@ export const socials: Social[] = [
   { name: "Instagram", action: "Follow", href: "https://www.instagram.com/tifelogs", icon: FaInstagram },
   { name: "TikTok", action: "Watch", href: "https://www.tiktok.com/@tifelogs", icon: FaTiktok },
   { name: "Strava", action: "Run with me", href: "https://www.strava.com/athletes/1545128530", icon: FaStrava },
-  { name: "Coffee", action: "Buy me one", href: "https://coff.ee/qayyax", icon: SiBuymeacoffee },
+  { name: "Coffee", action: "Buy me one", href: "https://buymeacoffee.com/qayyax", icon: SiBuymeacoffee },
   { name: "Email", action: "Say hi", href: EMAIL_URL, icon: IoMailOutline },
 ];
 
